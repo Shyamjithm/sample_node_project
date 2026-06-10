@@ -1,9 +1,10 @@
 import { useState } from "react";
 import "./login.css";
 import authservice from "../services/authservice";
+import { Link } from "react-router";
 
 
-function Login({ setPage }) {
+function Login() {
 
   const [name,setName]=useState('')
 
@@ -39,7 +40,7 @@ const handlesubmit = (event) => {
         <button onClick={handlesubmit} >Login</button>
         <p>
   Dont Have an Account??
-<a
+{/* <a
   href="#"
   className="register-link"
   onClick={(e) => {
@@ -47,7 +48,8 @@ const handlesubmit = (event) => {
       setPage("signup");
   }}>
   SIGN UP
-</a>
+</a> */}
+<Link to ='/signup'>signup</Link>
 </p>
       </div>
     </div>

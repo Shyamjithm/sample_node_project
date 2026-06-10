@@ -1,18 +1,18 @@
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 //import './App.css'
-import { useState } from "react";
-import Login from "./auth/login";
-import Signup from "./auth/signup";
+import {createBrowserRouter, RouterProvider} from "react-router";
+import router from'./router/Router'
+// import { useState } from "react";
+// import Login from "./auth/login";
+// import Signup from "./auth/signup";
 
 function App() {
 
-    const [page, setPage] = useState("login");
+    // const [page, setPage] = useState("login");
 
     return (
         <>
-            {page === "login"? <Login setPage={setPage} />: <Signup setPage={setPage} />}
+            <RouterProvider router = {router}/>
+          
         </>
     );
 }
