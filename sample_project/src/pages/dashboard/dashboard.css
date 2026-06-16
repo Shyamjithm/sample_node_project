@@ -1,0 +1,206 @@
+.dashboard-container{
+    width:90%;
+    margin:auto;
+    color:white;
+    padding-bottom:50px;
+}
+
+.dashboard-container h1{
+
+    color:#ffd60a;
+
+    font-size:70px;
+}
+
+.summary-cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    flex:1;
+    min-width:220px;
+
+    background:#1a1a1a;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    border:2px solid #ffd60a;
+
+    box-shadow:0px 0px 15px rgba(255,214,10,0.2);
+
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card p{
+    color:#ffd60a;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.card h3{
+    color:white;
+}
+
+.filter-section{
+
+    margin-top:30px;
+    display:flex;
+    gap:15px;
+    
+}
+
+.filter-section button{
+    color: #000;
+    background-color:#ffd60a;
+    border-radius: 10px;
+    padding:10px 20px;
+}
+
+.filter-section button:hover{
+    background-color: black;
+    color: #ffd60a;
+    transition:0.5s;
+}
+
+.date-section{
+    margin-top:20px;
+    display:flex;
+    gap:20px;
+}
+
+.category-section{
+    margin-top:30px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.category-card{
+
+    background:#1a1a1a;
+
+    color:white;
+
+    padding:20px;
+
+    border-radius:15px;
+
+    border:2px solid #ffd60a;
+
+    transition:0.3s;
+}
+
+.category-card:hover{
+    background:#ffd60a;
+    color:black;
+}
+
+.chart-section{
+    margin-top:40px;
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.chart-box{
+
+    flex:1;
+
+    min-width:350px;
+
+    height:300px;
+
+    background:#1a1a1a;
+
+    border-radius:20px;
+
+    border:2px solid #ffd60a;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.transaction-form{
+    margin-top:40px;
+    background:#1a1a1a;
+    padding:30px;
+    border-radius:20px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+
+    border:2px solid #ffd60a;
+}
+
+.transaction-form h2{
+    width:100%;
+}
+
+.transaction-form input,
+.transaction-form select{
+
+    background:black;
+
+    color:white;
+
+    border:1px solid #ffd60a;
+
+    padding:15px;
+
+    border-radius:12px;
+
+    width:220px;
+}
+
+.transaction-form button{
+
+    background:#ffd60a;
+
+    color:black;
+
+    font-weight:bold;
+
+    border:none;
+
+    padding:15px 30px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+}
+
+.transaction-form button:hover{
+    background-color: black;
+    color: #ffd60a;
+}
+
+.recent-transactions{
+    margin-top:40px;
+    background:#1f2937;
+    padding:30px;
+    border-radius:20px;
+
+    max-height:300px;
+    overflow-y:auto;
+}
+
+.transaction-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid gray;
+}

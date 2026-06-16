@@ -1,0 +1,79 @@
+.container {
+    min-height: 100vh;
+    padding-top: 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    background-image: url("../../assets/download.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.profile-box {
+    width: 420px;          /* smaller than 500px */
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(20px);
+
+    border: 6px solid black;
+    border-radius: 40px;
+
+    text-align: center;
+}
+
+.profile-box h1 {
+    color: black;
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.profile-info {
+    color: black;
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+.profile-box button {
+    width: 90%;
+    height: 50px;
+    margin-top: 20px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: black;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.profile-box input {
+    width: 85%;
+    height: 50px;
+    margin: 10px 0;
+    padding-left: 15px;
+
+    border: none;
+    border-radius: 15px;
+
+    background-color: rgb(233, 240, 84);
+    font-size: 20px;
+    color: black;
+}
+
+.profile-box input:focus {
+    outline: none;
+}
+
+/* Profile picture */
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}

@@ -2,9 +2,11 @@ import { useState } from "react";
 import "./login.css";
 import authservice from "../services/authservice";
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
 
 function Login() {
+  const navigate = useNavigate();
 
   const [name,setName]=useState('')
 
@@ -15,16 +17,29 @@ function Login() {
   const [pass,setPass]=useState('')
     const handlepass=(event)=>{
     setPass(event.target.value)
-  }
+  } 
 
+const handlesubmit = async (event) => {
 
-const handlesubmit = (event) => {
-    event.preventDefault()
-    console.log("Login button clicked");
-    console.log("Username:", name);
-    console.log("Password:", pass);
+    event.preventDefault();
 
-    authservice.login(name, pass);
+    const response = await authservice.login(name, pass);
+
+    if (response.success) {
+
+    localStorage.setItem(
+    "user",
+    JSON.stringify(response.data)
+);
+        // alert("Login successful");
+        navigate('/dashboard');
+
+    } else {
+
+        alert(response.message);
+
+    }
+
 }
 
   return (

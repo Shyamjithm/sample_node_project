@@ -1,19 +1,29 @@
-import { Outlet, Link } from "react-router";
+import { Link, useNavigate, Outlet } from "react-router";
+import "./layout.css";
 
 function Layout() {
-  return (
-    <>
-      <div id="header">
-        <Link to="/home">Home</Link>
 
-        <br />
+    const navigate = useNavigate();
 
-        <Link to="/dashboard">Dashboard</Link>
-      </div>
+    function handleLogout()
+    {
+        navigate("/");
+    }
 
-      <Outlet />
-    </>
-  );
+    return (
+        <>
+            <div id="header">
+                <Link to="/dashboard">Dashboard</Link>
+                <Link to="/profile">Profile</Link>
+
+                <button className="logout-btn" onClick={handleLogout}>
+                    Logout
+                </button>
+            </div>
+
+            <Outlet />
+        </>
+    );
 }
 
 export default Layout;

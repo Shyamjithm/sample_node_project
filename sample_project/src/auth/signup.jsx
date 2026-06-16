@@ -2,9 +2,10 @@ import "./login.css";
 import { useState } from "react";
 import authservice from "../services/authservice";
 import { Link } from "react-router";
+import { useNavigate } from "react-router";
 
 function Signup() {
-
+const navigate = useNavigate();
 const [name, setName] = useState("")
 const [dob, setDob] = useState("")
 const [phone, setPhone] = useState("")
@@ -12,20 +13,42 @@ const [email, setEmail] = useState("")
 const [username, setUsername] = useState("")
 const [password, setPassword] = useState("")
 
-const handlesubmit = (event) => {
-    event.preventDefault()
+const handlesubmit = async (event) => {
 
-    console.log("Signup button clicked");
+    event.preventDefault();
+
+    const response = await authservice.signup(
+        name,
+        dob,
+        phone,
+        email,
+        username,
+        password
+    );
+
+if(response.success){
+
+    localStorage.setItem(
+        "user",
+        JSON.stringify(response.data)
+    );
+
+    // alert("Signup successful");
+
+    navigate("/dashboard");
+} else {
+
+        alert(response.message);
+
+    }
+console.log("Signup button clicked");
     console.log("Name:", name);
     console.log("DOB:", dob);
     console.log("Phone:", phone);
     console.log("Email:", email);
     console.log("Username:", username);
     console.log("Password:", password);
-
-    authservice.signup(name,dob,phone,email,username,password);
-}   
-
+}
   return (
     <div className="container">
       <div className="login-box">
@@ -38,7 +61,7 @@ const handlesubmit = (event) => {
     onChange={(e) => setName(e.target.value)}/>
 
 <input 
-    type="text"
+    type="date"
     placeholder="DOB(dd-mm-yyyy)"
     onChange={(e) => setDob(e.target.value)}/>
 
