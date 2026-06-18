@@ -1,4 +1,5 @@
 import user from '../models/usermodels.js';
+import category from "../models/categoryModel.js";
 
 export const signup = async (req, res) => {
     try {
@@ -29,6 +30,34 @@ export const signup = async (req, res) => {
             username,
             password
         });
+
+        await category.create([
+    {
+        user_id: User._id,
+        name: "Food",
+        type: "Expense"
+    },
+    {
+        user_id: User._id,
+        name: "Transport",
+        type: "Expense"
+    },
+    {
+        user_id: User._id,
+        name: "Utilities",
+        type: "Expense"
+    },
+    {
+        user_id: User._id,
+        name: "Entertainment",
+        type: "Expense"
+    },
+    {
+        user_id: User._id,
+        name: "Others",
+        type: "Expense"
+    }
+]);
 
         console.log(User);
 

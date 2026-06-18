@@ -1,4 +1,4 @@
-.container {
+/* .container {
     min-height: 100vh;
     padding-top: 80px;
 
@@ -13,7 +13,7 @@
 }
 
 .profile-box {
-    width: 420px;          /* smaller than 500px */
+    width: 420px;          
     padding: 30px;
 
     background: rgba(255, 255, 255, 0.9);
@@ -69,11 +69,124 @@
     outline: none;
 }
 
-/* Profile picture */
 .profile-pic {
     width: 100px;
     height: 100px;
     border-radius: 50%;
     object-fit: cover;
     margin-bottom: 15px;
+} */
+
+/* --- Background Container --- */
+.container {
+    min-height: 100vh;
+    padding: 100px 20px 40px; /* Better top spacing for the navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Center vertically for a more balanced look */
+    background-image: url("../../assets/download.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+
+/* --- Dark Glassmorphism Profile Card --- */
+.profile-box {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px 30px;
+    /* Dark semi-transparent background so the panda still peeks through */
+    background: rgba(17, 17, 17, 0.85); 
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    
+    /* Replaced thick black border with a neon/subtle glow border */
+    border: 1px solid rgba(255, 214, 10, 0.2);
+    border-radius: 24px; 
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 
+                0 0 30px rgba(255, 214, 10, 0.05);
+}
+
+/* --- Typography & Profile Elements --- */
+.profile-box h1 {
+    color: #ffd60a; /* Matches dashboard yellow */
+    font-size: 42px;
+    font-weight: 800;
+    margin: 10px 0 25px;
+    letter-spacing: -0.5px;
+}
+
+.profile-pic {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffd60a; /* Gives the avatar a nice frame */
+    box-shadow: 0 0 15px rgba(255, 214, 10, 0.3);
+    margin-bottom: 5px;
+}
+
+/* --- Info List Layout --- */
+.profile-info {
+    color: #e5e7eb; /* Soft off-white for better readability */
+    font-size: 16px;
+    text-align: left; /* Left-aligning text makes label-value pairs look professional */
+    margin: 0 auto 30px;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Tip: In your HTML, wrap labels in <strong> tags or similar to style them like this */
+.profile-info div {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* --- Interactive Elements (Button & Inputs) --- */
+.profile-box button {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 10px;
+    background: #ffd60a;
+    color: #000000;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(255, 214, 10, 0.2);
+}
+
+.profile-box button:hover {
+    background: #e5c100;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 214, 10, 0.3);
+}
+
+/* Modern inputs for the "Edit" state */
+.profile-box input {
+    width: 100%;
+    height: 48px;
+    margin: 10px 0;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border: 1px solid #333333;
+    border-radius: 10px;
+    background-color: #1e1e1e;
+    font-size: 16px;
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.profile-box input:focus {
+    outline: none;
+    border-color: #ffd60a;
+    box-shadow: 0 0 10px rgba(255, 214, 10, 0.2);
 }
