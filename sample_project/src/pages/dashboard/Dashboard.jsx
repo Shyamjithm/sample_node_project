@@ -45,6 +45,8 @@ function Dashboard() {
     const [type, setType] = useState("Expense");
     const [categoryId, setCategoryId] = useState("");
 
+    const [selectedCategory, setSelectedCategory] = useState("All");
+
     // Re-fetch transactions helper to sync UI state
     async function loadTransactions() {
         const response = await transactionService.getTransactions(user._id);
@@ -305,11 +307,37 @@ function Dashboard() {
 
             {/* Category Directory Badges */}
             <div className="category-section">
+
+                <div
+                    className={
+                        selectedCategory === "All"
+                            ? "category-card active-category"
+                            : "category-card"
+                    }
+                    onClick={() => setSelectedCategory("All")}
+                >
+                    All
+                </div>
+                
                 {categories.map((item) => (
-                    <div className="category-card" key={item._id}>
+
+                    <div
+                        key={item._id}
+                        className={
+                            selectedCategory === item.name
+                                ? "category-card active-category"
+                                : "category-card"
+                        }
+
+                        onClick={() =>
+                            setSelectedCategory(item.name)
+                        }
+                    >
                         {item.name}
                     </div>
+
                 ))}
+
             </div>
 
             {/* Data Visualizers placeholders */}
