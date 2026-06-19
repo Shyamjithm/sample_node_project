@@ -1,34 +1,33 @@
-import Login from "../auth/login";
-import Signup from "../auth/signup";
-import Layout from "../layout/Layout";
-// import Home from "../pages/home/Home";
-import Dashboard from "../pages/dashboard/Dashboard";
-import Profile from "../pages/profile/Profile";
-
-import { createBrowserRouter } from "react-router";
+import React from 'react';
+import { createBrowserRouter, Navigate } from 'react-router';
+import Login from '../auth/login';
+import Signup from '../auth/signup';
+import Layout from '../layout/Layout';
+import Dashboard from '../pages/dashboard/Dashboard';
+import Profile from '../pages/profile/Profile';
+import ProtectedRoute from './ProtectedRoute';
 
 const router = createBrowserRouter([
   {
-    path: "/",
-    element: <Login />,
+    path: '/auth',
+    children: [
+      {
+        path: 'login',
+        element: <Login />,
+      },
+      {
+        path: 'signup',
+        element: <Signup />,
+      },
+    ],
   },
   {
-    path: "/signup",
-    element: <Signup />,
-  },
-  // {
-  //   path: "/home",
-  //   element: <Layout />,
-  //   children: [
-  //     {
-  //       index: true,
-  //       element: <Home />,
-  //     },
-  //   ],
-  // },
-  {
-    path: "/dashboard",
-    element: <Layout />,
+    path: '/dashboard',
+    element: (
+      <ProtectedRoute>
+        <Layout />
+      </ProtectedRoute>
+    ),
     children: [
       {
         index: true,
@@ -37,14 +36,26 @@ const router = createBrowserRouter([
     ],
   },
   {
-    path: "/profile",
-    element: <Layout />,
+    path: '/profile',
+    element: (
+      <ProtectedRoute>
+        <Layout />
+      </ProtectedRoute>
+    ),
     children: [
       {
         index: true,
         element: <Profile />,
       },
     ],
+  },
+  {
+    path: '/',
+    element: <Navigate to="/auth/login" replace />,
+  },
+  {
+    path: '*',
+    element: <Navigate to="/auth/login" replace />,
   },
 ]);
 

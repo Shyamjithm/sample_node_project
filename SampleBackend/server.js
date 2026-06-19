@@ -1,13 +1,18 @@
 import express from 'express'
 import { log } from 'node:console'
+import dotenv from 'dotenv'
 import router from './router/router.js'
 import cors from 'cors'
 import connectDb from './db/db.js'
 
+dotenv.config();
+
 const app = express()
-const PORT=3000;
+const PORT = process.env.PORT || 3000;
+const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
+
 app.use(cors({
-    origin: "http://localhost:5173",
+    origin: FRONTEND_ORIGIN,
     credentials: true
 }));
 app.use(express.json())
